@@ -46,9 +46,22 @@
             Cajita de regalo<br />
             *NO INCLUYE COSTO TE ENVÍO<br />
           </h3>
-          <h3>$49.000</h3>
-          <div class="horizontal-options">
-            <button class="buy-product-button">Comprar </button>
+        <h3>$49.000</h3>
+        <div class="horizontal-options">
+          <label for="cantidad-1">Cantidad:</label>
+          <input 
+          id="cantidad-1"
+          type="number"
+          class="quantity"
+          min="1"
+          step="1"
+          value=""
+          placeholder="0"
+          data-price="49000"/>
+           <p class="total-producto">
+            Total: <strong class="product-total">$0</strong>
+          </p>
+          <button class="buy-product-button">Comprar</button>
           </div>
         </div>
         <div class="product-card">
@@ -63,7 +76,20 @@
           </h3>
           <h3>$30.000</h3>
           <div class="horizontal-options">
-            <button class="buy-product-button">Comprar</button>
+          <label for="cantidad-2">Cantidad:</label>
+          <input 
+          id="cantidad-1"
+          type="number"
+          class="quantity"
+          min="1"
+          step="1"
+          value=""
+          placeholder="0"
+          data-price="30000"/>
+           <p class="total-producto">
+            Total: <strong class="product-total">$0</strong>
+          </p>
+          <button class="buy-product-button">Comprar</button>
           </div>
         </div>
         <div class="product-card">
@@ -79,6 +105,19 @@
           </h3>
           <h3>$55.000</h3>
           <div class="horizontal-options">
+          <label for="cantidad-3">Cantidad:</label>
+          <input 
+          id="cantidad-1"
+          type="number"
+          class="quantity"
+          min="1"
+          step="1"
+          value=""
+          placeholder="0"
+          data-price="55000"/>
+           <p class="total-producto">
+            Total: <strong class="product-total">$0</strong>
+          </p>
             <button class="buy-product-button">Comprar</button>
           </div>
         </div>
@@ -90,42 +129,34 @@
       <img src="images/icons/whatsapp.png" alt="Floating Button Icon" />
     </a>
 
-    <script>
-      document.querySelectorAll(".buy-product-button").forEach((button) => {
-        button.addEventListener("click", function () {
-          window.open(
-            "https://www.montekistan.com/cuidado-personal/jabones-hogar",
-            "_blank"
-          );
-        });
-      });
+   
+<script>
+  // CALCULAR EL TOTAL DE CADA PRODUCTO
+ document.querySelectorAll(".product-card").forEach((card) => {
+  const input = card.querySelector(".quantity");
+  const totalElement = card.querySelector(".product-total");
 
-      document.querySelectorAll(".details-product-button-lp").forEach((button) => {
-        button.addEventListener("click", function () {
-          window.open(
-            "https://drive.google.com/file/d/15SNI96e2JkWDj36vjPrKjjzp_sFbMr5Q/view",
-            "_blank"
-          );
-        });
-      });
+  if (!input || !totalElement) return;
 
-          document.querySelectorAll(".details-product-button-ll").forEach((button) => {
-        button.addEventListener("click", function () {
-          window.open(
-            "https://drive.google.com/file/d/1DZfUYVlbZHQYdjd2ndCPoK2AOwDiyvY-/view?usp=drive_link",
-            "_blank"
-          );
-        });
-      });
+  const precio = Number(input.dataset.price);
 
-          document.querySelectorAll(".details-product-button-js").forEach((button) => {
-        button.addEventListener("click", function () {
-          window.open(
-            "https://drive.google.com/file/d/1lOeNT7avaul0i9jekroZjMGSBE5jPLG2/view?usp=drive_link",
-            "_blank"
-          );
-        });
-      });
-    </script>
+  function calcularTotal() {
+    const cantidad = parseInt(input.value, 10);
+
+    if (!input.value.trim() || !Number.isFinite(cantidad) || cantidad < 1) {
+      totalElement.textContent = "$0";
+      return;
+    }
+
+    totalElement.textContent =
+      "$" + (precio * cantidad).toLocaleString("es-CO");
+  }
+
+  input.addEventListener("input", calcularTotal);
+  input.addEventListener("change", calcularTotal);
+});
+
+</script>
+
   </body>
 </html>
