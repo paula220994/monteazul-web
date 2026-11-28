@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MonteAzul</title>
     <link rel="stylesheet" href="./styles/styles.css" />
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </head>
   <body>
     <header>
@@ -199,7 +201,12 @@
     Autorizo el tratamiento de mis datos personales
     para la gestión de mi pedido.
   </label>
-
+<div class="cf-turnstile"
+     data-sitekey="0x4AAAAAAGXmSMDnwK2kK4q7"
+     data-theme="light"
+     data-language="es"
+     data-action="checkout">
+</div>
 </form>
     <button id="pagar-bold" type="button" disabled>
       Pagar con Bold
@@ -217,12 +224,21 @@
     </a>
 
    
+
 <script>
 
   const cantidades = document.querySelectorAll(".quantity");
   const totalGeneral = document.getElementById("total-general");
   const botonPago = document.getElementById("pagar-bold");
   const detalleCompra = document.getElementById("detalle-compra");
+  const formularioCliente = document.getElementById("formulario-cliente");
+
+  const API_URL = "https://monteazul-api.paula-palacio-restrepo.workers.dev/";
+
+  let procesandoPedido = false;
+  let claveIdempotencia = crypto.randomUUID();
+
+  // Calcular el total de la compra
 
   function calcularTotalGeneral() {
     let total = 0;
@@ -254,50 +270,170 @@
 
     totalGeneral.textContent = "$" + total.toLocaleString("es-CO");
 
-    botonPago.disabled = total <= 0;
+    botonPago.disabled = procesandoPedido || total <= 0;
 
     return total;
   }
 
   // Actualizar cuando cambien las cantidades
+
   cantidades.forEach((input) => {
     input.addEventListener("input", calcularTotalGeneral);
     input.addEventListener("change", calcularTotalGeneral);
   });
 
   // Mostrar el resumen inicial
+
   calcularTotalGeneral();
 
-  // Botón de pago
-  
-const formularioCliente = document.getElementById("formulario-cliente");
+  // Evitar el envío tradicional del formulario
 
-formularioCliente.addEventListener("submit", function (event) {
+  formularioCliente.addEventListener("submit", function (event) {
     event.preventDefault();
-});
+  });
 
-botonPago.addEventListener("click", function () {
+  // Obtener el valor de un campo
+
+  function obtenerValor(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  // Procesar el pago
+
+  botonPago.addEventListener("click", async function () {
+
+    if (procesandoPedido) {
+      return;
+    }
 
     const total = calcularTotalGeneral();
 
     if (total <= 0) {
-        alert("Selecciona al menos un producto.");
-        return;
+      alert("Selecciona al menos un producto.");
+      return;
     }
 
     if (!formularioCliente.reportValidity()) {
-        return;
+      return;
     }
 
-    alert(
-        "Tus datos han sido validados correctamente.\n\n" +
-        "Total de tu compra: $" +
-        total.toLocaleString("es-CO") +
-        "\n\nPróximamente podrás pagar con Bold."
+    // Obtener el token de Turnstile
+
+    const campoTurnstile = formularioCliente.querySelector(
+      '[name="cf-turnstile-response"]'
     );
 
-});
+    const tokenTurnstile = campoTurnstile?.value;
 
-  </script>
+    if (!tokenTurnstile) {
+      alert("Por favor, completa la verificación de seguridad.");
+      return;
+    }
+
+    // Preparar los datos del pedido
+
+    const pedido = {
+      cliente: {
+        nombre: obtenerValor("nombre"),
+        tipo_documento: obtenerValor("tipo-documento"),
+        documento: obtenerValor("documento"),
+        correo: obtenerValor("correo"),
+        telefono: obtenerValor("telefono"),
+        departamento: obtenerValor("departamento"),
+        ciudad: obtenerValor("ciudad"),
+        direccion: obtenerValor("direccion"),
+        barrio: obtenerValor("barrio"),
+        observaciones: obtenerValor("observaciones")
+      },
+
+      cantidad_kit_1: Number(obtenerValor("cantidad-1")),
+      cantidad_kit_2: Number(obtenerValor("cantidad-2")),
+      cantidad_kit_3: Number(obtenerValor("cantidad-3")),
+
+      acepta_datos: document.getElementById("aceptar-datos").checked,
+
+      clave_idempotencia: claveIdempotencia,
+
+      turnstile_token: tokenTurnstile
+    };
+
+    // Bloquear el botón mientras se procesa el pedido
+
+    procesandoPedido = true;
+    botonPago.disabled = true;
+    botonPago.textContent = "Procesando pedido...";
+
+    let redirigiendo = false;
+
+    try {
+
+      // Enviar el pedido a Cloudflare
+
+      const respuesta = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(pedido)
+      });
+
+      const datos = await respuesta.json();
+
+      if (!respuesta.ok) {
+        throw new Error(
+          datos.mensaje || "No fue posible procesar el pedido."
+        );
+      }
+
+      if (!datos.enlace) {
+        throw new Error("No se recibió el enlace de pago.");
+      }
+
+      // Comprobar que el enlace pertenece a Bold
+
+      const enlacePago = new URL(datos.enlace);
+
+      if (
+        enlacePago.protocol !== "https:" ||
+        enlacePago.hostname !== "checkout.bold.co"
+      ) {
+        throw new Error("El enlace de pago no es válido.");
+      }
+
+      // Redirigir al cliente a Bold
+
+      botonPago.textContent = "Redirigiendo a Bold...";
+      window.location.assign(enlacePago.href);
+      redirigiendo = true;
+
+    } catch (error) {
+
+      alert(
+        error.message ||
+        "Ocurrió un error. Por favor, inténtalo nuevamente."
+      );
+
+    } finally {
+
+      if (!redirigiendo) {
+
+        procesandoPedido = false;
+        botonPago.textContent = "Pagar con Bold";
+
+        // Renovar la verificación de seguridad
+
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
+
+        calcularTotalGeneral();
+
+      }
+
+    }
+
+  });
+
+</script>
 </body>
 </html>
