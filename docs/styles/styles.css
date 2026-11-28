@@ -392,3 +392,102 @@ h3.texto-incluye {
   font-weight: normal !important;
   line-height: 1.5 !important;
 }
+
+
+/* CONTENEDOR DEL RESUMEN DE COMPRA */
+.checkout-container {
+  width: 90%;
+  max-width: 550px;
+  margin: 50px auto;
+  padding: 30px;
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.checkout-container h2 {
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+/* DETALLE DE LOS PRODUCTOS */
+.detalle-compra {
+  width: 100%;
+  padding: 15px 0;
+  border-top: 1px solid #dddddd;
+  border-bottom: 1px solid #dddddd;
+  box-sizing: border-box;
+}
+
+.producto-resumen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.producto-resumen span:last-child {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.carrito-vacio {
+  text-align: center;
+  color: #777777;
+}
+
+/* TOTAL */
+.total-pagar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.total-pagar strong {
+  font-size: 24px;
+  color: #246b45;
+}
+
+/* BOTÓN BOLD */
+.checkout-container button {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  padding: 15px 20px;
+
+  background-color: #246b45;
+  color: white;
+  border: none;
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.checkout-container button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* NOTA DEL ENVÍO */
+.nota-envio {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: #777777;
+}
