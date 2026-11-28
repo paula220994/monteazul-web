@@ -268,21 +268,35 @@
   // Mostrar el resumen inicial
   calcularTotalGeneral();
 
-  // Botón de pago de prueba
-  botonPago.addEventListener("click", function () {
+  // Botón de pago
+  
+const formularioCliente = document.getElementById("formulario-cliente");
+
+formularioCliente.addEventListener("submit", function (event) {
+    event.preventDefault();
+});
+
+botonPago.addEventListener("click", function () {
+
     const total = calcularTotalGeneral();
 
     if (total <= 0) {
-      alert("Selecciona al menos un producto.");
-      return;
+        alert("Selecciona al menos un producto.");
+        return;
+    }
+
+    if (!formularioCliente.reportValidity()) {
+        return;
     }
 
     alert(
-      "El total de tu compra es $" +
-      total.toLocaleString("es-CO") +
-      ". Próximamente podrás pagar con Bold."
+        "Tus datos han sido validados correctamente.\n\n" +
+        "Total de tu compra: $" +
+        total.toLocaleString("es-CO") +
+        "\n\nPróximamente podrás pagar con Bold."
     );
-  });
+
+});
 
   </script>
 </body>
