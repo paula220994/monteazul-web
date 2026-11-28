@@ -491,3 +491,101 @@ h3.texto-incluye {
   font-size: 14px;
   color: #777777;
 }
+
+
+/* FORMULARIO DE FACTURACIÓN Y ENVÍO */
+
+.formulario-cliente {
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    box-sizing: border-box;
+    background-color: #f8faf9;
+    border: 1px solid #dce5e1;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.formulario-cliente h2 {
+    font-size: 22px;
+    color: #326b60;
+    margin: 25px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dce5e1;
+}
+
+.formulario-cliente h2:first-child {
+    margin-top: 0;
+}
+
+.formulario-cliente label {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+.formulario-cliente input:not([type="checkbox"]),
+.formulario-cliente select,
+.formulario-cliente textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5d1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    color: #333333;
+    box-sizing: border-box;
+}
+
+.formulario-cliente input:focus,
+.formulario-cliente select:focus,
+.formulario-cliente textarea:focus {
+    outline: 2px solid #326b60;
+    outline-offset: 1px;
+}
+
+.formulario-cliente textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.formulario-cliente .campos-obligatorios {
+    font-size: 13px;
+    color: #666666;
+    margin-bottom: 20px;
+}
+
+.formulario-cliente .aceptacion-datos {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.formulario-cliente .aceptacion-datos input {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    accent-color: #326b60;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 600px) {
+    .formulario-cliente {
+        padding: 18px;
+        margin: 20px auto;
+    }
+
+    .formulario-cliente h2 {
+        font-size: 20px;
+    }
+}

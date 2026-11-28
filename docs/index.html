@@ -148,12 +148,66 @@
       <span>Total a pagar</span>
       <strong id="total-general">$0</strong>
     </div>
+<form id="formulario-cliente" class="formulario-cliente">
 
+  <h2>Datos de facturación</h2>
+
+  <label for="nombre">Nombre completo o razón social *</label>
+  <input type="text" id="nombre" name="nombre" required>
+
+  <label for="tipo-documento">Tipo de documento *</label>
+  <select id="tipo-documento" name="tipo-documento" required>
+    <option value="">Selecciona una opción</option>
+    <option value="CC">Cédula de ciudadanía</option>
+    <option value="CE">Cédula de extranjería</option>
+    <option value="NIT">NIT</option>
+    <option value="PAS">Pasaporte</option>
+  </select>
+
+  <label for="documento">Número de documento *</label>
+  <input type="text" id="documento" name="documento" required>
+
+  <label for="correo">Correo electrónico *</label>
+  <input type="email" id="correo" name="correo" required>
+
+  <label for="telefono">Teléfono / WhatsApp *</label>
+  <input type="tel" id="telefono" name="telefono" required>
+
+  <h2>Datos de envío</h2>
+
+  <label for="departamento">Departamento *</label>
+  <input type="text" id="departamento" name="departamento" required>
+
+  <label for="ciudad">Ciudad o municipio *</label>
+  <input type="text" id="ciudad" name="ciudad" required>
+
+  <label for="direccion">Dirección de entrega *</label>
+  <input type="text" id="direccion" name="direccion" required>
+
+  <label for="barrio">Barrio</label>
+  <input type="text" id="barrio" name="barrio">
+
+  <label for="observaciones">Indicaciones adicionales</label>
+  <textarea id="observaciones" name="observaciones"
+    rows="3"
+    placeholder="Apartamento, torre, referencias, etc."></textarea>
+
+  <p class="campos-obligatorios">* Campos obligatorios</p>
+
+  <label class="aceptacion-datos">
+    <input type="checkbox" id="aceptar-datos" required>
+    Autorizo el tratamiento de mis datos personales
+    para la gestión de mi pedido.
+  </label>
+
+</form>
     <button id="pagar-bold" type="button" disabled>
       Pagar con Bold
     </button>
 
-    <p class="nota-envio">El costo de envío no está incluido.</p>
+    <p class="nota-envio"> El costo de envío no está incluido en el valor de tu compra.
+  Una vez confirmado el pago, nos pondremos en contacto contigo
+  para acordar el costo y las condiciones de entrega.</p>
   </div>
 </div>
 
