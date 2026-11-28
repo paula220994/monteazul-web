@@ -458,7 +458,7 @@ h3.texto-incluye {
 
 .total-pagar strong {
   font-size: 24px;
-  color: #246b45;
+  color: #245A81;
 }
 
 /* BOTÓN BOLD */
@@ -509,7 +509,7 @@ h3.texto-incluye {
 
 .formulario-cliente h2 {
     font-size: 22px;
-    color: #326b60;
+    color: #245A81;
     margin: 25px 0 20px;
     padding-bottom: 10px;
     border-bottom: 1px solid #dce5e1;
@@ -546,7 +546,7 @@ h3.texto-incluye {
 .formulario-cliente input:focus,
 .formulario-cliente select:focus,
 .formulario-cliente textarea:focus {
-    outline: 2px solid #326b60;
+    outline: 2px solid #245A81;
     outline-offset: 1px;
 }
 
@@ -574,7 +574,7 @@ h3.texto-incluye {
     height: 18px;
     margin: 2px 0 0;
     flex-shrink: 0;
-    accent-color: #326b60;
+    accent-color: #245A81;
 }
 
 /* ADAPTACIÓN PARA CELULARES */
