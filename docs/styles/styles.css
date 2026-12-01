@@ -617,3 +617,42 @@ header .blue-plant-right { right: -50px; transform: scaleX(-1); }
   .slogan-container h3 { gap: 8px; }
   .slogan-container h3::before, .slogan-container h3::after { width: 14px; }
 }
+/* Alinear precios y cantidades de los productos */
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card .texto-incluye {
+  flex-grow: 1;
+}
+
+.product-card .horizontal-options {
+  margin-top: 15px;
+  margin-bottom: 0;
+}
+
+.product-card > h3:last-of-type {
+  margin-top: auto;
+  margin-bottom: 10px;
+}
+.checkout-container > h2 {
+  font-size: 26px;
+}
+
+.producto-resumen {
+  font-size: 16px;
+}
+
+.producto-resumen span:last-child {
+  font-size: 17px;
+}
+
+.total-pagar span {
+  font-size: 20px;
+}
+
+#total-general {
+  font-size: 28px;
+}
